@@ -1,11 +1,9 @@
 # VOMLabs Code of Conduct
 
-This Code of Conduct applies to:
+This Code of Conduct applies to all VOMLabs spaces, including:
 
-- GitHub repositories
-- Issues and Pull Requests
-- Discussions
-- Internal communication related to projects
+- GitHub repositories (issues, pull requests, discussions)
+- Any other official VOMLabs channels
 
 ---
 
@@ -14,7 +12,7 @@ This Code of Conduct applies to:
 Members are expected to:
 
 - Be respectful and constructive
-- Give helpful feedback
+- Give helpful, actionable feedback
 - Assume good intentions
 - Focus on improving the project
 
@@ -22,7 +20,7 @@ Members are expected to:
 
 ## Expected Behavior
 
-- Communicate professionally
+- Communicate professionally and kindly
 - Accept feedback gracefully
 - Help newer contributors
 - Discuss ideas, not individuals
@@ -33,10 +31,10 @@ Members are expected to:
 
 The following will not be tolerated:
 
-- Harassment or discrimination
-- Personal attacks
-- Toxic or hostile communication
-- Spamming or disruptive behavior
+- Harassment or discrimination of any kind
+- Personal attacks or insults
+- Toxic, hostile, or aggressive communication
+- Spamming or intentionally disruptive behavior
 - Intentionally harmful contributions
 
 ---
@@ -47,8 +45,8 @@ Disagreements are normal in software development.
 
 Resolve conflicts by:
 
-- Providing technical reasoning
-- Offering alternatives
+- Providing clear technical reasoning
+- Offering alternatives and trade-offs
 - Respecting maintainer decisions
 
 Final decisions rest with project maintainers.
@@ -57,17 +55,15 @@ Final decisions rest with project maintainers.
 
 ## Enforcement
 
-Maintainers may take action including:
+Maintainers may take any of the following actions:
 
-- Warning
+- Verbal or written warning
 - Requesting behavior change
-- Removing contributions
-- Revoking repository access
+- Removing or reverting contributions
+- Revoking repository or organization access
 
 ---
 
 ## Reporting Issues
 
-If you experience or witness unacceptable behavior, contact the maintainers privately.
-
-Reports will be handled confidentially.
+If you experience or witness unacceptable behavior, contact a maintainer privately. All reports will be handled confidentially and with discretion.

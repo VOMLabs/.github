@@ -1,7 +1,20 @@
-# Public GitHub README
+# VOMLabs Public README
 
-This is a Repository for the public README on the [VOMLabs GitHub Organization](https://github.com/VOMLabs)
+This repository stores the public organization-level README and governance files for the [VOMLabs GitHub Organization](https://github.com/VOMLabs).
 
-Read the profiles [README](./profile/README.md) at the [VOMLabs' GitHub Organization](https://github.com/VOMLabs) or [here](./profile/README.md)
+These files are visible to everyone visiting the organization profile. If you're a member of VOMLabs you may see a different, private README instead.
 
-> **INFO!**: If you're a member of the [VOMLabs GitHub Organization](https://github.com/VOMLabs) you will see a different README
+## Contents
+
+| File | Purpose |
+|------|---------|
+| [Profile README](./profile/README.md) | Organization profile overview |
+| [Style Guide](./profile/STYLEGUIDE.md) | Code conventions and project structure |
+| [Contributing Guide](./profile/CONTRIBUTING.md) | How to contribute to VOMLabs projects |
+| [Code of Conduct](./profile/CODE_OF_CONDUCT.md) | Community standards and enforcement |
+| [License Guide](./profile/LICENSE.md) | Licensing rules per repository type |
+
+## Quick Links
+
+- [VOMLabs GitHub](https://github.com/VOMLabs)
+- [Profile README](./profile/README.md)

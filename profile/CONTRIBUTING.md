@@ -8,28 +8,27 @@ This guide defines how development and collaboration works across all VOMLabs re
 
 We prioritize:
 
-- Maintainable code
-- Performance on modern PaperMC servers
-- Clear APIs
+- Maintainable, readable code
+- Performance and reliability
+- Clear, documented APIs
 - Long-term stability
-- Simple, modern configs
+- Modern tooling and best practices
 
-Contributions should improve the project without increasing unnecessary complexity.
+Contributions should improve the project without adding unnecessary complexity.
 
 ---
 
 ## Before You Start
 
 1. Read the following documents:
+   - [STYLEGUIDE.md](./STYLEGUIDE.md)
+   - [LICENSE.md](./LICENSE.md)
+   - [README.md](./README.md)
 
-- STYLEGUIDE.md
-- LICENSE.md
-- README.md
-
-2. Make sure you understand:
-- PaperMC development practices
-- Adventure API usage
-- Project structure conventions
+2. Familiarize yourself with:
+   - The project's tech stack
+   - Existing code structure and conventions
+   - Relevant framework or platform documentation
 
 ---
 
@@ -37,18 +36,13 @@ Contributions should improve the project without increasing unnecessary complexi
 
 ### Branch Naming
 
-| Type     | Format            |
-|----------|-------------------|
-| Feature  | `feature/<name>`  |
-| Fix      | `fix/<name>`      |
-| Refactor | `refactor/<name>` |
-| Docs     | `docs/<name>`     |
-| Hotfix   | `hotfix/<name>`   |
-
-Example:
-```markdown
-feature/party-invites
-```
+| Type     | Format             | Example                  |
+|----------|--------------------|--------------------------|
+| Feature  | `feature/<name>`   | `feature/user-auth`      |
+| Fix      | `fix/<name>`       | `fix/npe-on-null-input`  |
+| Refactor | `refactor/<name>`  | `refactor/api-routes`    |
+| Docs     | `docs/<name>`      | `docs/contributing-guide`|
+| Hotfix   | `hotfix/<name>`    | `hotfix/critical-sec`    |
 
 ---
 
@@ -58,32 +52,28 @@ Use clear and descriptive commit messages.
 
 ### Recommended Format
 
-```markdown
+```
 type(scope): short description
 ```
 
-Examples:
+### Examples
 
-```markdown
-feat(party): add invite expiration system
-fix(command): prevent null sender crash
-refactor(service): simplify party lookup logic
+```
+feat(api): add user authentication endpoint
+fix(db): prevent connection leak on timeout
+refactor(router): simplify middleware pipeline
+docs(readme): update installation instructions
 ```
 
 ---
 
 ## Pull Request Process
 
-1. Fork or create a feature branch
-2. Implement changes
-3. Run:
-
-```bash
-.\gradlew clean build
-```
-
-4. Verify checklist
-5. Open Pull Request
+1. Fork the repository or create a feature branch
+2. Implement your changes following the style guide
+3. Run the project's build and test commands
+4. Verify against the PR checklist
+5. Open a Pull Request
 
 ---
 
@@ -91,21 +81,20 @@ refactor(service): simplify party lookup logic
 
 Your PR must:
 
-- Follow the Style Guide
-- Compile successfully
-- Not introduce warnings or errors
-- Keep code readable and documented
+- Follow the [Style Guide](./STYLEGUIDE.md)
+- Build and pass all checks successfully
+- Not introduce warnings, errors, or regressions
+- Keep code readable and well-structured
 - Avoid unnecessary dependencies
 
 ---
 
-## Checklist Before Opening PR
+## Checklist Before Opening a PR
 
-- [ ] Project builds successfully
-- [ ] No hardcoded player messages
-- [ ] Messages added to `messages.yml`
-- [ ] New features documented
-- [ ] TODO.md updated if needed
+- [ ] Project builds and tests pass
+- [ ] No hardcoded or magic values (use configs / constants)
+- [ ] New features include appropriate documentation
+- [ ] All edge cases are considered and handled
 
 ---
 
@@ -118,19 +107,18 @@ Maintainers may request:
 - API adjustments
 - Documentation updates
 
-Reviews are collaborative, not personal.
+Reviews are collaborative and constructive — focus on the code, not the person.
 
 ---
 
 ## What NOT To Do
 
-- Do not commit compiled files
-- Do not bypass architecture rules
-- Do not introduce legacy Bukkit APIs when modern alternatives exist
-- Do not use legacy color codes
+- Do not commit compiled binaries, generated files, or credentials
+- Do not bypass established architecture or patterns
+- Do not introduce deprecated APIs when modern alternatives exist
 
 ---
 
 ## Questions
 
-If unsure about an implementation, open a Discussion, Draft PR or just ask on our Discord first.
+If you are unsure about an implementation, open a Discussion, draft PR, or reach out on our internal channels.

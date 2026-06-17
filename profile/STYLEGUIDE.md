@@ -1,72 +1,84 @@
 # VOMLabs Code Style Guide
 
-This organization follows modern Java and PaperMC development best practices.
+This guide defines code conventions across all VOMLabs projects. Project-specific overrides may be documented in their own READMEs.
 
-## Project Structure
-
-- **Base Package**: `de.vomlabs.partysystem`
-- **Sub-packages**:
-  - `.api` - Public API interfaces
-  - `.command` - Command executors (CommandAPI)
-  - `.event` - Custom Bukkit events
-  - `.model` - Data models (Party, PartyMember, PartyInvite)
-  - `.service` - Business logic (PartyService, InviteManager)
-  - `.util` - Utilities (MessageConfig)
-  - `.placeholder` - PlaceholderAPI expansion
+---
 
 ## General Principles
 
-1. **PaperMC First**: Build for PaperMC 1.21+. Use `Bukkit.getScheduler()` for simple tasks.
-   1.1 **FoliaMC Second**: Some of our plugins are also built to support Folia, a fork of PaperMC, by PaperMC, for multi-threaded Minecraft, it is mostly used on big, public, servers with a good CPU
-2. **Adventure API**: Use `Component` for all player-facing text. Never use legacy color codes (`§a`). Use MiniMessage in config.
-3. **Configurable Messages**: All player messages go in `messages.yml`. Use `MessageConfig` to retrieve them.
-4. **Immutability**: Use immutable data models where possible.
+1. **Readability first** — Write code for humans. Favor clarity over cleverness.
+2. **Consistency** — Follow existing patterns in the project you're contributing to.
+3. **Modern APIs** — Prefer modern, maintained APIs over legacy alternatives.
+4. **Configurable** — Avoid hardcoded values. Use configuration files, environment variables, or constants.
+5. **Immutability** — Prefer immutable data structures where practical.
+
+---
 
 ## Naming Conventions
 
-| Type              | Convention        | Example            |
-| ----------------- | ----------------- | ------------------ |
-| Classes           | PascalCase        | `PartyService`     |
-| Methods/Variables | camelCase         | `createParty`      |
-| Constants         | UPPER_SNAKE_CASE  | `DEFAULT_MAX_SIZE` |
-| Commands          | `*Command` suffix | `InviteCommand`    |
-| Events            | `*Event` suffix   | `PartyJoinEvent`   |
+| Type              | Convention       | Example                |
+|-------------------|------------------|------------------------|
+| Classes           | PascalCase       | `UserAuthService`      |
+| Methods/Functions | camelCase        | `getUserById`          |
+| Variables         | camelCase        | `userList`             |
+| Constants         | UPPER_SNAKE_CASE | `MAX_LOGIN_ATTEMPTS`   |
+| Files/Directories | kebab-case       | `user-auth-service.ts` |
+| Interfaces/Types  | PascalCase       | `UserResponse`         |
 
-## Code Standards
+---
 
-### Commands
+## Project Structure
 
-- Use **CommandAPI** (dev.jorel:commandapi-bukkit-shade)
-- Register programmatically via `CommandExecutor` classes
-- Provide tab completion for all arguments
+### General Layout
 
-### Events
+```
+src/
+├── api/          — Public API / endpoints
+├── core/         — Business logic, services
+├── models/       — Data models, types, schemas
+├── config/       — Configuration files
+├── utils/        — Utility functions
+└── __tests__/    — Tests (mirrors src structure)
+```
 
-- Fire custom events for: Create, Join, Leave, Start
-- Events should be synchronous for data consistency
+### Minecraft Plugin Layout
 
-### Models
+```
+src/main/java/de/vomlabs/<project>/
+├── api/          — Public API interfaces
+├── command/      — Command executors
+├── event/        — Custom events
+├── model/        — Data models
+├── service/      — Business logic
+├── util/         — Utilities
+└── placeholder/  — PlaceholderAPI expansions
+```
 
-- Use records where appropriate
-- Prefer immutable designs with copy methods
-- Include nullability annotations (`@NotNull`, `@Nullable`)
+---
 
-### Configuration
+## Language-Specific Standards
 
-- Settings go in `config.yml`
-- Messages go in `messages.yml`
-- Provide fallbacks in `MessageConfig` for missing keys
+### Java
 
-## Best Practices
+- Use `final` for fields that should not change
+- Prefer constructor injection for dependencies
+- Use `@NotNull` / `@Nullable` annotations
+- Use records for simple data carriers
+- Log meaningful messages at appropriate levels
 
-- Always use `final` for fields that shouldn't change
-- Constructor injection for dependencies
-- Null-check with `@Nullable` annotations
-- Log meaningful messages for debugging
+### TypeScript
+
+- Use strict mode (`strict: true` in tsconfig)
+- Prefer `type` over `interface` for unions/utility types
+- Use `const` over `let` where possible
+- Use async/await over raw promises
+- Use `unknown` instead of `any`
+
+---
 
 ## Checklist Before Commit
 
-- [ ] Plugin builds with `./gradlew clean build`
-- [ ] No hardcoded strings in Java files
-- [ ] New messages added to `messages.yml`
-- [ ] TODO.md updated for major changes
+- [ ] Project builds without errors
+- [ ] No hardcoded strings or values (use configs / constants)
+- [ ] New APIs or features are documented
+- [ ] Code follows existing project conventions

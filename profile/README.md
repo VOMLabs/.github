@@ -1,19 +1,12 @@
-# GitHub README
+# VOMLabs
 
-This is the README for members of the [VOMLabs GitHub Organization](https://github.com/VOMLabs)
+Welcome to the [VOMLabs GitHub Organization](https://github.com/VOMLabs).
 
-## STYLEGUIDE
+This document serves as a hub for organization-wide standards, guides, and references.
 
-You can find our [Styleguide](./STYLEGUIDE.md) in [STYLEGUIDE.md](./STYLEGUIDE.md)
+## Standards & Guides
 
-## LICENSE
-
-You can find our [Licensing Guide](./LICENSE.md) in [LICENSE.md](./LICENSE.md)
-
-## CONTRIBUTING
-
-You can find our [Contributing Guide](./CONTRIBUTING.md) in [CONTRIBUTING.md](./CONTRIBUTING.md)
-
-## CODE OF CONDUCT
-
-You can find our [Code of Conduct Guide](./CODE_OF_CONDUCT.md) in [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- [Style Guide](./STYLEGUIDE.md) — Code conventions and project structure
+- [Contributing Guide](./CONTRIBUTING.md) — How to contribute
+- [Code of Conduct](./CODE_OF_CONDUCT.md) — Community standards
+- [License Guide](./LICENSE.md) — Licensing per repository type
