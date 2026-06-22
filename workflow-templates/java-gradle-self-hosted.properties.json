@@ -1,0 +1,8 @@
+{
+    "name": "Self-Hosted Java Gradle Build",
+    "description": "The default organization workflow for compiling Java projects on our server. Compatible with Java 8-26",
+    "iconName": "java",
+    "categories": [
+        "Java"
+    ]
+}
