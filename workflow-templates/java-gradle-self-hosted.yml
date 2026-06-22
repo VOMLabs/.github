@@ -1,0 +1,35 @@
+name: Default Gradle Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    # Points to your organization's self-hosted runner
+    runs-on: [self-hosted, linux, x64]
+    
+    # Easily swap or test across the Java spectrum (8 to 26)
+    strategy:
+      matrix:
+        java-version: [ '17', '21', '26' ]
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Java ${{ matrix.java-version }}
+      uses: actions/setup-java@v4
+      with:
+        java-version: ${{ matrix.java-version }}
+        # 'zulu' or 'oracle' distributions are highly recommended for 
+        # ensuring broad support across legacy (8) and bleeding-edge (26) versions.
+        distribution: 'zulu' 
+
+    - name: Setup Gradle (Handles caching and daemons)
+      uses: gradle/actions/setup-gradle@v4
+
+    - name: Compile and Test
+      run: ./gradlew build
