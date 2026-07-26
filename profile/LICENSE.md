@@ -1,14 +1,30 @@
-# VOMLabs Code Licensing Guide
+# VOMLabs Licensing Guide
 
-This organization follows simple licensing rules.
+This document describes how licensing works across VOMLabs repositories.
 
-## General Information
+---
 
-1. **ARR First** — Private repositories use _All Rights Reserved_, a non-open-source license. As someone outside the [VOMLabs GitHub Organization](https://github.com/VOMLabs), you will rarely encounter these.
-2. **AGPLv3/GPLv3 Second** — Public repositories use _GPLv3_ by default. You may use, modify, or redistribute the code, but derivative works must remain open-source under GPLv3 and our copyright notice must be preserved.
-3. **Apache 2.0 Third** — Public repositories sometimes even use the _Apache 2.0_ license.
+## License Policy
 
-## Checklist Before Editing a Repository
+| Repository Type | License | Why |
+| :-------------- | :------ | :-- |
+| **Private** | All Rights Reserved (ARR) | Internal projects not intended for public use or redistribution. As an external visitor, you will rarely encounter these. |
+| **Public (default)** | GPLv3 | Code is free to use, modify, and redistribute — but derivative works must remain open-source under GPLv3 |
+| **Public (select)** | Apache 2.0 | Used when permissive licensing is needed (libraries, APIs, integrations) |
 
-- [ ] Private repository → use **ARR**
-- [ ] Public repository → use **AGPLv3** or **GPLv3** by default; use **Apache 2.0** or another license only if a maintainer specifically requests it.
+---
+
+## Guidelines
+
+- **Private repositories** always use ARR. Do not add open-source licenses to private repos.
+- **Public repositories** default to GPLv3. Use Apache 2.0 or another license only if a maintainer specifically requests it and approves it.
+- The copyright notice must be preserved in all licensed works.
+
+---
+
+## Checklist Before Creating a Repository
+
+- [ ] Private repository — use **ARR**
+- [ ] Public repository — use **GPLv3** by default; use **Apache 2.0** only with maintainer approval
+- [ ] License file is present in the repository root
+- [ ] Copyright notice is included in the license file
